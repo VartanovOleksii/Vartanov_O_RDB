@@ -36,9 +36,9 @@ app.use(errorHandler);
 const port = Number(process.env.PORT) || 3000;
 app.listen(port, '127.0.0.1', (err) => {
   if (err) {
-    console.error(`Не вдалося запустити сайт: ${err.message}`);
+    console.error(`РќРµ РІРґР°Р»РѕСЃСЏ Р·Р°РїСѓСЃС‚РёС‚Рё СЃР°Р№С‚: ${err.message}`);
     process.exit(1);
   }
-  console.log(`Сайт запущено: http://localhost:${port}`);
-  console.log('Щоб зупинити, натисніть Ctrl+C');
+  console.log(`РЎР°Р№С‚ Р·Р°РїСѓС‰РµРЅРѕ: http://localhost:${port}`);
+  console.log('Р©РѕР± Р·СѓРїРёРЅРёС‚Рё, РЅР°С‚РёСЃРЅС–С‚СЊ Ctrl+C');
 });

@@ -1,21 +1,21 @@
-const ROLE_NAMES = { visitor: 'Â³äâ³äóâà÷', moderator: 'Ìîäåðàòîð', administrator: 'Àäì³í³ñòðàòîð' };
+const ROLE_NAMES = { visitor: 'Ð’Ñ–Ð´Ð²Ñ–Ð´ÑƒÐ²Ð°Ñ‡', moderator: 'ÐœÐ¾Ð´ÐµÑ€Ð°Ñ‚Ð¾Ñ€', administrator: 'ÐÐ´Ð¼Ñ–Ð½Ñ–ÑÑ‚Ñ€Ð°Ñ‚Ð¾Ñ€' };
 
 module.exports = {
   roleName: (role) => ROLE_NAMES[role] || role,
 
-    // ôîðìàòóâàííÿ äàòè ó âèãëÿä³ "ää.ìì.ðððð, ãã:õõ"
+    // Ñ„Ð¾Ñ€Ð¼Ð°Ñ‚ÑƒÐ²Ð°Ð½Ð½Ñ Ð´Ð°Ñ‚Ð¸ Ñƒ Ð²Ð¸Ð³Ð»ÑÐ´Ñ– "Ð´Ð´.Ð¼Ð¼.Ñ€Ñ€Ñ€Ñ€, Ð³Ð³:Ñ…Ñ…"
   formatDate(value) {
     const [date, time] = value.split(' ');
     return `${date.split('-').reverse().join('.')}, ${time.slice(0, 5)}`;
   },
 
-  // Àäðåñà ïîòî÷íî¿ ñòîð³íêè ç ³íøîþ ìîâîþ äàíèõ
+  // ÐÐ´Ñ€ÐµÑÐ° Ð¿Ð¾Ñ‚Ð¾Ñ‡Ð½Ð¾Ñ— ÑÑ‚Ð¾Ñ€Ñ–Ð½ÐºÐ¸ Ð· Ñ–Ð½ÑˆÐ¾ÑŽ Ð¼Ð¾Ð²Ð¾ÑŽ Ð´Ð°Ð½Ð¸Ñ…
   langUrl(currentUrl, code) {
     const url = new URL(currentUrl, 'http://localhost');
     url.searchParams.set('lang', code);
     return url.pathname + url.search;
   },
 
-  // Íàçâà êàòåãîð³¿ ç â³äñòóïîì äëÿ âèïàäíîãî ñïèñêó
+  // ÐÐ°Ð·Ð²Ð° ÐºÐ°Ñ‚ÐµÐ³Ð¾Ñ€Ñ–Ñ— Ð· Ð²Ñ–Ð´ÑÑ‚ÑƒÐ¿Ð¾Ð¼ Ð´Ð»Ñ Ð²Ð¸Ð¿Ð°Ð´Ð½Ð¾Ð³Ð¾ ÑÐ¿Ð¸ÑÐºÑƒ
   indent: (category) => `${'\u00a0\u00a0\u00a0\u00a0'.repeat(category.Level)}${category.Name}`
 };

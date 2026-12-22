@@ -14,9 +14,9 @@ function createPool(name) {
 }
 
 module.exports = {
-  auth: createPool('AUTH'),           // перевірка входу
-  guest: createPool('GUEST'),         // лише читання каталогу
-  visitor: createPool('VISITOR'),     // лише внесення: реєстрація та коментарі
-  moderator: createPool('MODERATOR'), // читання і запис даних про експонати
-  admin: createPool('ADMIN')          // керування користувачами
+  auth: createPool('AUTH'),           // РїРµСЂРµРІС–СЂРєР° РІС…РѕРґСѓ
+  guest: createPool('GUEST'),         // Р»РёС€Рµ С‡РёС‚Р°РЅРЅСЏ РєР°С‚Р°Р»РѕРіСѓ
+  visitor: createPool('VISITOR'),     // Р»РёС€Рµ РІРЅРµСЃРµРЅРЅСЏ: СЂРµС”СЃС‚СЂР°С†С–СЏ С‚Р° РєРѕРјРµРЅС‚Р°СЂС–
+  moderator: createPool('MODERATOR'), // С‡РёС‚Р°РЅРЅСЏ С– Р·Р°РїРёСЃ РґР°РЅРёС… РїСЂРѕ РµРєСЃРїРѕРЅР°С‚Рё
+  admin: createPool('ADMIN')          // РєРµСЂСѓРІР°РЅРЅСЏ РєРѕСЂРёСЃС‚СѓРІР°С‡Р°РјРё
 };
