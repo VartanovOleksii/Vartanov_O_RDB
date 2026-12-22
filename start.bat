@@ -14,6 +14,7 @@ if not exist node_modules (
     exit /b 1
   )
 )
+if not exist .env copy .env.example .env >nul
 start "" /min cmd /c "timeout /t 3 >nul & start http://localhost:3000"
-node app.js
-pause
+start "Museum" cmd /c "node app.js || pause"
+ 
