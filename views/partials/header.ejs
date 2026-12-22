@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> – Авіаційний музей</title>
+  <link rel="icon" href="/img/no-photo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/">Авіаційний музей</a>
+    <nav class="menu">
+      <a href="/">Каталог</a>
+      <% if (user && user.role === 'moderator') { %>
+        <a href="/manage/aircraft">Експонати</a>
+        <a href="/manage/categories">Категорії</a>
+        <a href="/manage/designers">Конструктори</a>
+      <% } %>
+      <% if (user && user.role === 'administrator') { %>
+        <a href="/manage/users">Користувачі</a>
+      <% } %>
+    </nav>
+    <div class="account">
+      <% if (user) { %>
+        <span class="who"><strong><%= user.nickname %></strong> <%= roleName(user.role) %></span>
+        <form method="post" action="/logout"><button class="link-light">Вийти</button></form>
+      <% } else { %>
+        <a href="/login">Увійти</a>
+        <a class="btn btn-accent" href="/register">Реєстрація</a>
+      <% } %>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<% if (flash) { %><p class="note <%= flash.type %>" role="status"><%= flash.text %></p><% } %>

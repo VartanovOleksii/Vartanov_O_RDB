@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+<form class="panel narrow" method="post" action="/login">
+  <h1>Вхід</h1>
+  <%- include('../partials/error') %>
+  <label for="nickname">Псевдонім</label>
+  <input id="nickname" name="nickname" value="<%= nickname %>" maxlength="30" autocomplete="username" required>
+  <label for="password">Пароль</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <button class="btn">Увійти</button>
+  <p class="hint">Ще не маєте облікового запису? <a href="/register">Зареєструйтеся</a></p>
+</form>
+<%- include('../partials/footer') %>

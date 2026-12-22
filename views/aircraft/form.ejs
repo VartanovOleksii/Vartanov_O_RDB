@@ -1,0 +1,77 @@
+<%- include('../partials/header') %>
+<h1><%= title %></h1>
+<%- include('../partials/error') %>
+<form class="panel" method="post" action="/manage/aircraft<%= id ? '/' + id : '' %>">
+  <div class="grid">
+    <div><label for="inventoryNumber">Інвентарний номер</label>
+      <input id="inventoryNumber" name="inventoryNumber" value="<%= values.inventoryNumber %>" maxlength="20" placeholder="AM-0008" required></div>
+    <div><label for="categoryId">Категорія</label>
+      <select id="categoryId" name="categoryId" required>
+        <option value="">Оберіть</option>
+        <% categories.forEach((c) => { %><option value="<%= c.Id %>" <%= c.Id === values.categoryId ? 'selected' : '' %>><%= indent(c) %></option><% }) %>
+      </select></div>
+    <div><label for="countryId">Країна</label>
+      <select id="countryId" name="countryId" required>
+        <option value="">Оберіть</option>
+        <% countries.forEach((c) => { %><option value="<%= c.Id %>" <%= c.Id === values.countryId ? 'selected' : '' %>><%= c.Name %></option><% }) %>
+      </select></div>
+    <div><label for="releaseYear">Рік випуску</label>
+      <input id="releaseYear" name="releaseYear" type="number" min="1890" max="2100" value="<%= values.releaseYear %>" required></div>
+    <div><label for="serviceStart">Початок експлуатації</label>
+      <input id="serviceStart" name="serviceStart" type="number" min="1890" max="2100" value="<%= values.serviceStart %>" required></div>
+    <div><label for="serviceEnd">Кінець експлуатації</label>
+      <input id="serviceEnd" name="serviceEnd" type="number" min="1890" max="2100" value="<%= values.serviceEnd %>" placeholder="дотепер"></div>
+  </div>
+
+  <fieldset>
+    <legend>English</legend>
+    <label for="name">Назва</label>
+    <input id="name" name="name" value="<%= values.name %>" maxlength="100" required>
+    <label for="description">Опис</label>
+    <textarea id="description" name="description" rows="3" maxlength="4000" required><%= values.description %></textarea>
+  </fieldset>
+  <% values.translations.forEach((t) => { %>
+    <fieldset>
+      <legend><%= languages.find((l) => l.Code === t.code).Name %> (необов’язково)</legend>
+      <label for="name-<%= t.code %>">Назва</label>
+      <input id="name-<%= t.code %>" name="trName[<%= t.code %>]" value="<%= t.name %>" maxlength="100">
+      <label for="description-<%= t.code %>">Опис</label>
+      <textarea id="description-<%= t.code %>" name="trDescription[<%= t.code %>]" rows="3" maxlength="4000"><%= t.description %></textarea>
+    </fieldset>
+  <% }) %>
+
+  <fieldset>
+    <legend>Конструктори</legend>
+    <div class="checks">
+      <% designers.forEach((d) => { %>
+        <label><input type="checkbox" name="designerIds" value="<%= d.Id %>" <%= values.designerIds.includes(d.Id) ? 'checked' : '' %>> <%= d.FullName %></label>
+      <% }) %>
+    </div>
+  </fieldset>
+  <p class="actions"><button class="btn"><%= id ? 'Зберегти' : 'Додати експонат' %></button> <a class="btn btn-plain" href="/manage/aircraft">Скасувати</a></p>
+</form>
+
+<% if (id) { %>
+<section id="photos" class="panel">
+  <h2>Фото</h2>
+  <div class="photo-list">
+    <% photos.forEach((p) => { %>
+      <figure>
+        <img src="/<%= p.FilePath %>" alt="" data-photo>
+        <figcaption><%= p.SortOrder %>. <%= p.Caption || 'Без підпису' %>
+          <form method="post" action="/manage/photos/<%= p.Id %>/delete" data-confirm="Видалити це фото?"><button class="link-danger">Видалити</button></form>
+        </figcaption>
+      </figure>
+    <% }) %>
+  </div>
+  <% if (!photos.length) { %><p class="hint">Фото ще не додано.</p><% } %>
+  <form class="upload" method="post" action="/manage/aircraft/<%= id %>/photos" enctype="multipart/form-data">
+    <div><label for="photo">Файл JPG, PNG або WEBP, до 5 МБ</label>
+      <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></div>
+    <div><label for="caption">Підпис</label>
+      <input id="caption" name="caption" maxlength="200"></div>
+    <button class="btn">Завантажити фото</button>
+  </form>
+</section>
+<% } %>
+<%- include('../partials/footer') %>

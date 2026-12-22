@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<div class="page-head"><h1>Конструктори</h1><a class="btn btn-accent" href="/manage/designers/new">Додати конструктора</a></div>
+<div class="table-box">
+<table>
+  <thead><tr><th>Ім’я</th><th>Країна</th><th class="num">Експонати</th><th></th></tr></thead>
+  <tbody>
+  <% rows.forEach((d) => { %>
+    <tr>
+      <td><strong><%= d.FullName %></strong></td>
+      <td><%= d.CountryName %></td>
+      <td class="num"><%= d.AircraftCount %></td>
+      <td class="row-actions">
+        <a href="/manage/designers/<%= d.Id %>/edit">Редагувати</a>
+        <form method="post" action="/manage/designers/<%= d.Id %>/delete" data-confirm="Видалити конструктора <%= d.FullName %>?"><button class="link-danger">Видалити</button></form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<%- include('../partials/footer') %>

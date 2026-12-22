@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <h1>Каталог експонатів</h1>
+  <%- include('../partials/languages') %>
+</div>
+<div class="catalog">
+  <aside class="panel tree">
+    <h2>Категорії</h2>
+    <ul>
+      <li><a href="<%= link({ category: null }) %>" class="<%= filter.categoryId ? '' : 'on' %>">Усі експонати</a></li>
+      <% categories.forEach((c) => { %>
+        <li class="level-<%= Math.min(c.Level, 4) %>"><a href="<%= link({ category: c.Id }) %>" class="<%= filter.categoryId === c.Id ? 'on' : '' %>"><%= c.Name %></a></li>
+      <% }) %>
+    </ul>
+  </aside>
+  <section>
+    <form class="search" method="get" action="/">
+      <% if (filter.categoryId) { %><input type="hidden" name="category" value="<%= filter.categoryId %>"><% } %>
+      <input type="search" name="q" value="<%= filter.q %>" maxlength="100" placeholder="Назва, конструктор або інвентарний номер" aria-label="Пошук">
+      <select name="sort" aria-label="Сортування" data-autosubmit>
+        <option value="name" <%= filter.sort === 'name' ? 'selected' : '' %>>За назвою</option>
+        <option value="year" <%= filter.sort === 'year' ? 'selected' : '' %>>За роком випуску</option>
+        <option value="comments" <%= filter.sort === 'comments' ? 'selected' : '' %>>За кількістю коментарів</option>
+      </select>
+      <button class="btn">Знайти</button>
+    </form>
+    <p class="count">Знайдено експонатів: <%= result.total %></p>
+    <% if (!result.rows.length) { %>
+      <p class="panel">За цими умовами нічого не знайдено. <a href="/">Показати весь каталог</a></p>
+    <% } %>
+    <div class="cards">
+      <% result.rows.forEach((a) => { %>
+        <a class="card" href="/aircraft/<%= a.AircraftId %>">
+          <img src="/<%= a.PhotoPath || 'img/no-photo.svg' %>" alt="" loading="lazy" data-photo>
+          <div class="card-body">
+            <span class="plate"><%= a.InventoryNumber %></span>
+            <h3><%= a.Name %></h3>
+            <p><%= a.CategoryName %>, <%= a.CountryName %></p>
+            <p class="meta"><span><%= a.ReleaseYear %> рік</span><span>Коментарі: <%= a.CommentCount %></span></p>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+    <% if (result.pages > 1) { %>
+      <nav class="pages" aria-label="Сторінки">
+        <% for (let i = 1; i <= result.pages; i++) { %>
+          <a href="<%= link({ page: i }) %>" class="<%= i === result.page ? 'on' : '' %>"><%= i %></a>
+        <% } %>
+      </nav>
+    <% } %>
+  </section>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,8 @@
+<%- include('../partials/header') %>
+<form class="panel narrow" method="post" action="/manage/users">
+  <h1>Новий модератор</h1>
+  <%- include('../partials/error') %>
+  <%- include('../partials/account-fields') %>
+  <p class="actions"><button class="btn">Створити</button> <a class="btn btn-plain" href="/manage/users">Скасувати</a></p>
+</form>
+<%- include('../partials/footer') %>

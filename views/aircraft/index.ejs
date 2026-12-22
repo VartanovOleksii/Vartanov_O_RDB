@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<div class="page-head"><h1>Експонати</h1><a class="btn btn-accent" href="/manage/aircraft/new">Додати експонат</a></div>
+<div class="table-box">
+<table>
+  <thead><tr><th>Інв. номер</th><th>Назва</th><th>Категорія</th><th>Країна</th><th class="num">Рік</th><th class="num">Фото</th><th class="num">Коментарі</th><th></th></tr></thead>
+  <tbody>
+  <% rows.forEach((a) => { %>
+    <tr>
+      <td><span class="plate"><%= a.InventoryNumber %></span></td>
+      <td><a href="/aircraft/<%= a.Id %>"><%= a.Name %></a></td>
+      <td><%= a.CategoryName %></td>
+      <td><%= a.CountryName %></td>
+      <td class="num"><%= a.ReleaseYear %></td>
+      <td class="num"><%= a.PhotoCount %></td>
+      <td class="num"><%= a.CommentCount %></td>
+      <td class="row-actions">
+        <a href="/manage/aircraft/<%= a.Id %>/edit">Редагувати</a>
+        <form method="post" action="/manage/aircraft/<%= a.Id %>/delete" data-confirm="Видалити експонат <%= a.Name %> разом з фото та коментарями?"><button class="link-danger">Видалити</button></form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<%- include('../partials/footer') %>

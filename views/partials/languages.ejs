@@ -1,0 +1,5 @@
+<div class="langs" role="group" aria-label="Мова опису експонатів">
+  <% languages.forEach((l) => { %>
+    <a href="<%= langUrl(currentUrl, l.Code) %>" class="<%= l.Code === lang ? 'on' : '' %>" title="<%= l.Name %>"><%= l.Code.toUpperCase() %></a>
+  <% }) %>
+</div>

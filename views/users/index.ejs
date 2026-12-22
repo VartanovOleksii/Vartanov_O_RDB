@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<div class="page-head"><h1>Користувачі</h1><a class="btn btn-accent" href="/manage/users/new">Додати модератора</a></div>
+<div class="table-box">
+<table>
+  <thead><tr><th>Псевдонім</th><th>Роль</th><th>Електронна пошта</th><th>Дата реєстрації</th><th class="num">Коментарі</th><th></th></tr></thead>
+  <tbody>
+  <% rows.forEach((u) => { %>
+    <tr>
+      <td><strong><%= u.Nickname %></strong></td>
+      <td><%= roleName(u.Role) %></td>
+      <td><%= u.Email.includes('@') ? u.Email : 'зашифровано' %></td>
+      <td><%= formatDate(u.RegistrationDate) %></td>
+      <td class="num"><%= u.CommentCount %></td>
+      <td class="row-actions">
+        <% if (u.Role !== 'administrator') { %>
+          <form method="post" action="/manage/users/<%= u.Id %>/delete" data-confirm="Видалити користувача <%= u.Nickname %> разом з усіма коментарями (<%= u.CommentCount %>)?"><button class="link-danger">Видалити</button></form>
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<%- include('../partials/footer') %>

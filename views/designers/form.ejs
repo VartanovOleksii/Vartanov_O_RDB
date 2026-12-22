@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<form class="panel narrow" method="post" action="/manage/designers<%= id ? '/' + id : '' %>">
+  <h1><%= title %></h1>
+  <%- include('../partials/error') %>
+  <label for="fullName">Ім’я англійською</label>
+  <input id="fullName" name="fullName" value="<%= values.fullName %>" maxlength="100" required>
+  <% values.translations.forEach((t) => { %>
+    <label for="fullName-<%= t.code %>">Ім’я: <%= languages.find((l) => l.Code === t.code).Name %> (необов’язково)</label>
+    <input id="fullName-<%= t.code %>" name="trFullName[<%= t.code %>]" value="<%= t.fullName %>" maxlength="100">
+  <% }) %>
+  <label for="countryId">Країна</label>
+  <select id="countryId" name="countryId" required>
+    <option value="">Оберіть</option>
+    <% countries.forEach((c) => { %><option value="<%= c.Id %>" <%= c.Id === values.countryId ? 'selected' : '' %>><%= c.Name %></option><% }) %>
+  </select>
+  <p class="actions"><button class="btn">Зберегти</button> <a class="btn btn-plain" href="/manage/designers">Скасувати</a></p>
+</form>
+<%- include('../partials/footer') %>

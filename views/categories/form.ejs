@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<form class="panel narrow" method="post" action="/manage/categories<%= id ? '/' + id : '' %>">
+  <h1><%= title %></h1>
+  <%- include('../partials/error') %>
+  <label for="name">Назва англійською</label>
+  <input id="name" name="name" value="<%= values.name %>" maxlength="50" required>
+  <label for="parentId">Батьківська категорія</label>
+  <select id="parentId" name="parentId">
+    <option value="">Немає (верхній рівень)</option>
+    <% parents.forEach((c) => { %><option value="<%= c.Id %>" <%= c.Id === values.parentId ? 'selected' : '' %>><%= indent(c) %></option><% }) %>
+  </select>
+  <p class="actions"><button class="btn">Зберегти</button> <a class="btn btn-plain" href="/manage/categories">Скасувати</a></p>
+</form>
+<%- include('../partials/footer') %>

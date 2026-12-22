@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<form class="panel narrow" method="post" action="/register">
+  <h1>Реєстрація</h1>
+  <%- include('../partials/error') %>
+  <%- include('../partials/account-fields') %>
+  <label for="password2">Пароль ще раз</label>
+  <input id="password2" name="password2" type="password" maxlength="72" autocomplete="new-password" required>
+  <button class="btn">Зареєструватися</button>
+  <p class="hint">Уже зареєстровані? <a href="/login">Увійдіть</a></p>
+</form>
+<%- include('../partials/footer') %>

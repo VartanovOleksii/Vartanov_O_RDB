@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<div class="page-head"><h1>Категорії</h1><a class="btn btn-accent" href="/manage/categories/new">Додати категорію</a></div>
+<div class="table-box">
+<table>
+  <thead><tr><th>Категорія</th><th class="num">Рівень</th><th></th></tr></thead>
+  <tbody>
+  <% rows.forEach((c) => { %>
+    <tr>
+      <td><span class="tree-name level-<%= Math.min(c.Level, 4) %>"><%= c.Name %></span></td>
+      <td class="num"><%= c.Level %></td>
+      <td class="row-actions">
+        <a href="/manage/categories/new?parent=<%= c.Id %>">Додати підкатегорію</a>
+        <a href="/manage/categories/<%= c.Id %>/edit">Редагувати</a>
+        <form method="post" action="/manage/categories/<%= c.Id %>/delete" data-confirm="Видалити категорію <%= c.Name %>?"><button class="link-danger">Видалити</button></form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<%- include('../partials/footer') %>

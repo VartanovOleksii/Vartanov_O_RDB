@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <div>
+    <p class="path"><a href="/">Каталог</a> / <%= aircraft.CategoryPath.replaceAll(' > ', ' / ') %></p>
+    <h1><%= aircraft.Name %></h1>
+  </div>
+  <%- include('../partials/languages') %>
+</div>
+<div class="exhibit">
+  <section class="gallery">
+    <img id="main-photo" class="main-photo" src="/<%= photos.length ? photos[0].FilePath : 'img/no-photo.svg' %>" alt="<%= aircraft.Name %>" data-photo>
+    <p id="photo-caption" class="caption"><%= photos.length ? photos[0].Caption : 'Фото ще не додано' %></p>
+    <% if (photos.length > 1) { %>
+      <div class="thumbs">
+        <% photos.forEach((p, i) => { %>
+          <button type="button" class="<%= i === 0 ? 'on' : '' %>" data-src="/<%= p.FilePath %>" data-caption="<%= p.Caption %>" aria-label="Фото <%= i + 1 %>"><img src="/<%= p.FilePath %>" alt="" data-photo></button>
+        <% }) %>
+      </div>
+    <% } %>
+  </section>
+  <section class="panel facts">
+    <span class="plate"><%= aircraft.InventoryNumber %></span>
+    <dl>
+      <dt>Категорія</dt><dd><%= aircraft.CategoryName %></dd>
+      <dt>Країна</dt><dd><%= aircraft.CountryName %></dd>
+      <dt>Конструктори</dt><dd><%= aircraft.Designers || 'не вказано' %></dd>
+      <dt>Рік випуску</dt><dd><%= aircraft.ReleaseYear %></dd>
+      <dt>Експлуатація</dt><dd><%= aircraft.ServiceStart %> – <%= aircraft.ServiceEnd || 'дотепер' %></dd>
+    </dl>
+    <p class="description"><%= aircraft.Description %></p>
+    <% if (!aircraft.IsTranslated && lang !== 'en') { %>
+      <p class="hint">Перекладу цією мовою ще немає, показано англійський текст.</p>
+    <% } %>
+    <% if (user && user.role === 'moderator') { %>
+      <p class="actions"><a class="btn" href="/manage/aircraft/<%= aircraft.AircraftId %>/edit">Редагувати</a></p>
+    <% } %>
+  </section>
+</div>
+<section id="comments" class="comments">
+  <h2>Коментарі (<%= aircraft.CommentCount %>)</h2>
+  <% if (!user) { %>
+    <p class="hint"><a href="/login">Увійдіть</a> або <a href="/register">зареєструйтеся</a>, щоб залишити коментар.</p>
+  <% } else if (user.role === 'visitor') { %>
+    <form class="panel" method="post" action="/aircraft/<%= aircraft.AircraftId %>/comments">
+      <label for="text">Ваш коментар</label>
+      <textarea id="text" name="text" rows="3" maxlength="1000" required></textarea>
+      <button class="btn">Додати коментар</button>
+    </form>
+  <% } %>
+  <% comments.forEach((c) => { %>
+    <article class="comment">
+      <div class="comment-head"><strong><%= c.Nickname %></strong> <time><%= formatDate(c.CreatedAt) %></time>
+        <% if (user && user.role === 'moderator') { %>
+          <form method="post" action="/aircraft/<%= aircraft.AircraftId %>/comments/<%= c.CommentId %>/delete" data-confirm="Видалити коментар користувача <%= c.Nickname %>?"><button class="link-danger">Видалити</button></form>
+        <% } %>
+      </div>
+      <p class="comment-text"><%= c.Text %></p>
+    </article>
+  <% }) %>
+  <% if (!comments.length) { %><p class="hint">Коментарів ще немає.</p><% } %>
+</section>
+<%- include('../partials/footer') %>
